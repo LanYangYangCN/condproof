@@ -1,0 +1,8 @@
+{
+  "schema": "condproof.policy.v0",
+  "name": "invalid-schema",
+  "validators": {
+    "etag": "strong",
+    "lastModified": "strong"
+  }
+}

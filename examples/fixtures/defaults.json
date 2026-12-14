@@ -1,0 +1,8 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "rfc-defaults",
+  "validators": {
+    "etag": "strong",
+    "lastModified": "weak"
+  }
+}

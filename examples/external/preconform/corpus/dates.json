@@ -1,0 +1,135 @@
+{
+  "description": "HTTP-date parsing per RFC 9110 section 5.6.7. Cases that involve a two-digit year carry an explicit 'now' so the 50-year rule is deterministic.",
+  "cases": [
+    {
+      "id": "date-imf-fixdate",
+      "value": "Sun, 06 Nov 1994 08:49:37 GMT",
+      "expect": {"valid": true, "instant": "1994-11-06T08:49:37Z"},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-imf-epoch",
+      "value": "Thu, 01 Jan 1970 00:00:00 GMT",
+      "expect": {"valid": true, "instant": "1970-01-01T00:00:00Z"},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-imf-leading-ows",
+      "value": " Sun, 06 Nov 1994 08:49:37 GMT",
+      "expect": {"valid": true, "instant": "1994-11-06T08:49:37Z"},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-imf-trailing-ows",
+      "value": "Sun, 06 Nov 1994 08:49:37 GMT ",
+      "expect": {"valid": true, "instant": "1994-11-06T08:49:37Z"},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-imf-weekday-mismatch",
+      "value": "Mon, 06 Nov 1994 08:49:37 GMT",
+      "expect": {"valid": true, "instant": "1994-11-06T08:49:37Z"},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-imf-lowercase-gmt",
+      "value": "Sun, 06 Nov 1994 08:49:37 gmt",
+      "expect": {"valid": false},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-imf-one-digit-day",
+      "value": "Sun, 6 Nov 1994 08:49:37 GMT",
+      "expect": {"valid": false},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-imf-two-digit-year",
+      "value": "Sun, 06 Nov 94 08:49:37 GMT",
+      "expect": {"valid": false},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-imf-bad-month",
+      "value": "Sun, 06 Nox 1994 08:49:37 GMT",
+      "expect": {"valid": false},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-imf-hour-24",
+      "value": "Sun, 06 Nov 1994 24:00:00 GMT",
+      "expect": {"valid": false},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-imf-calendar-invalid",
+      "value": "Fri, 30 Feb 1995 00:00:00 GMT",
+      "expect": {"valid": false},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-rfc850",
+      "value": "Sunday, 06-Nov-94 08:49:37 GMT",
+      "now": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "expect": {"valid": true, "instant": "1994-11-06T08:49:37Z"},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-rfc850-year-2069",
+      "value": "Sunday, 06-Nov-69 08:49:37 GMT",
+      "now": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "expect": {"valid": true, "instant": "2069-11-06T08:49:37Z"},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-rfc850-year-2077-reads-as-1977",
+      "value": "Sunday, 06-Nov-77 08:49:37 GMT",
+      "now": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "expect": {"valid": true, "instant": "1977-11-06T08:49:37Z"},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-rfc850-exactly-fifty-years",
+      "value": "Sunday, 06-Nov-76 08:49:37 GMT",
+      "now": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "expect": {"valid": true, "instant": "2076-11-06T08:49:37Z"},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-rfc850-short-day-name",
+      "value": "Sun, 06-Nov-94 08:49:37 GMT",
+      "expect": {"valid": false},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-asctime",
+      "value": "Sun Nov  6 08:49:37 1994",
+      "expect": {"valid": true, "instant": "1994-11-06T08:49:37Z"},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-asctime-two-digit-day",
+      "value": "Sun Nov 16 08:49:37 1994",
+      "expect": {"valid": true, "instant": "1994-11-16T08:49:37Z"},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-asctime-extra-padding",
+      "value": "Sun Nov   6 08:49:37 1994",
+      "expect": {"valid": false},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-empty",
+      "value": "",
+      "expect": {"valid": false},
+      "spec": "5.6.7"
+    },
+    {
+      "id": "date-not-a-date",
+      "value": "yesterday",
+      "expect": {"valid": false},
+      "spec": "5.6.7"
+    }
+  ]
+}

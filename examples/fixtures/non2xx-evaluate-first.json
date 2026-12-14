@@ -1,0 +1,9 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "non2xx-evaluate-first",
+  "validators": {
+    "etag": "strong",
+    "lastModified": "strong"
+  },
+  "non2xx": "evaluate-first"
+}

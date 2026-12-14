@@ -1,0 +1,9 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "weak-etag-weak-compare",
+  "validators": {
+    "etag": "weak",
+    "lastModified": "strong"
+  },
+  "ifMatch": "weak"
+}

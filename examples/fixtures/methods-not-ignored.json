@@ -1,0 +1,12 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "methods-not-ignored",
+  "validators": {
+    "etag": "strong",
+    "lastModified": "strong"
+  },
+  "ignoreMethods": [
+    "CONNECT",
+    "TRACE"
+  ]
+}

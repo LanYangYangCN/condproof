@@ -1,0 +1,12 @@
+{
+  "method": "PUT",
+  "headers": {
+    "If-Match": "\"v1\""
+  },
+  "representation": {
+    "exists": true,
+    "etag": "\"v2\"",
+    "lastModified": "Mon, 14 Dec 2026 10:00:01 GMT"
+  },
+  "unconditionalStatus": 204
+}

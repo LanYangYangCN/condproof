@@ -1,0 +1,131 @@
+{
+  "description": "Entity-tag syntax and list parsing per RFC 9110 sections 8.8.3 and 13.1.",
+  "cases": [
+    {
+      "id": "etag-strong",
+      "value": "\"v1\"",
+      "expect": {"kind": "tag", "tag": "\"v1\""},
+      "spec": "8.8.3"
+    },
+    {
+      "id": "etag-weak",
+      "value": "W/\"v1\"",
+      "expect": {"kind": "tag", "tag": "W/\"v1\""},
+      "spec": "8.8.3"
+    },
+    {
+      "id": "etag-empty-opaque",
+      "value": "\"\"",
+      "expect": {"kind": "tag", "tag": "\"\""},
+      "spec": "8.8.3"
+    },
+    {
+      "id": "etag-comma-inside",
+      "value": "\"one,two\"",
+      "expect": {"kind": "tag", "tag": "\"one,two\""},
+      "spec": "8.8.3"
+    },
+    {
+      "id": "etag-obs-text",
+      "value": "\"\u0080\"",
+      "expect": {"kind": "tag", "tag": "\"\u0080\""},
+      "spec": "8.8.3"
+    },
+    {
+      "id": "etag-list-spaced",
+      "value": "\"a\", \"b\"",
+      "expect": {"kind": "list", "tags": ["\"a\"", "\"b\""]},
+      "spec": "13.1.1"
+    },
+    {
+      "id": "etag-list-tight",
+      "value": "\"a\",\"b\"",
+      "expect": {"kind": "list", "tags": ["\"a\"", "\"b\""]},
+      "spec": "13.1.1"
+    },
+    {
+      "id": "etag-list-ows",
+      "value": "  \"a\" \t,\t \"b\"  ",
+      "expect": {"kind": "list", "tags": ["\"a\"", "\"b\""]},
+      "spec": "13.1.1"
+    },
+    {
+      "id": "etag-list-quoted-comma",
+      "value": "\"one,two\", \"three\"",
+      "expect": {"kind": "list", "tags": ["\"one,two\"", "\"three\""]},
+      "spec": "13.1.1"
+    },
+    {
+      "id": "etag-star",
+      "value": "*",
+      "expect": {"kind": "star"},
+      "spec": "13.1.1"
+    },
+    {
+      "id": "etag-empty-list",
+      "value": "",
+      "expect": {"kind": "list", "tags": []},
+      "spec": "13.1.1"
+    },
+    {
+      "id": "etag-unquoted",
+      "value": "v1",
+      "expect": {"kind": "invalid"},
+      "spec": "8.8.3"
+    },
+    {
+      "id": "etag-lowercase-weak-marker",
+      "value": "w/\"v1\"",
+      "expect": {"kind": "invalid"},
+      "spec": "8.8.3"
+    },
+    {
+      "id": "etag-unterminated",
+      "value": "\"v1",
+      "expect": {"kind": "invalid"},
+      "spec": "8.8.3"
+    },
+    {
+      "id": "etag-trailing-text",
+      "value": "\"v1\" x",
+      "expect": {"kind": "invalid"},
+      "spec": "8.8.3"
+    },
+    {
+      "id": "etag-single-quotes",
+      "value": "'v1'",
+      "expect": {"kind": "invalid"},
+      "spec": "8.8.3"
+    },
+    {
+      "id": "etag-space-inside",
+      "value": "\" v1 \"",
+      "expect": {"kind": "invalid"},
+      "spec": "8.8.3"
+    },
+    {
+      "id": "etag-escaped-quote",
+      "value": "\"v\\\"1\"",
+      "expect": {"kind": "invalid"},
+      "spec": "8.8.3"
+    },
+    {
+      "id": "etag-trailing-comma",
+      "value": "\"a\",",
+      "expect": {"kind": "invalid"},
+      "spec": "13.1.1"
+    },
+    {
+      "id": "etag-double-comma",
+      "value": "\"a\",,\"b\"",
+      "expect": {"kind": "invalid"},
+      "spec": "13.1.1"
+    },
+    {
+      "id": "etag-star-in-list",
+      "value": "*, \"a\"",
+      "expect": {"kind": "invalid"},
+      "spec": "13.1.1"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "star-always-true",
+  "validators": {
+    "etag": "strong",
+    "lastModified": "strong"
+  },
+  "ifNoneMatchStar": "always-true"
+}

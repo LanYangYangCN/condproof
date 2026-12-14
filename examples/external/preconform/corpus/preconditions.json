@@ -1,0 +1,510 @@
+{
+  "description": "Precondition evaluation per RFC 9110 sections 13.1 and 13.2. 'expect' is the decision the reference evaluator must reach; 'ignored' names fields the RFC says must not be evaluated.",
+  "representation_reference": {
+    "exists": true,
+    "etag": "\"v1\"",
+    "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"
+  },
+  "cases": [
+    {
+      "id": "if-match-star-exists",
+      "method": "PUT",
+      "headers": {"If-Match": "*"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": [],
+      "spec": "13.1.1"
+    },
+    {
+      "id": "if-match-star-missing-put",
+      "method": "PUT",
+      "headers": {"If-Match": "*"},
+      "representation": {"exists": false},
+      "unconditional_status": 201,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.1"
+    },
+    {
+      "id": "if-match-star-missing-get",
+      "method": "GET",
+      "headers": {"If-Match": "*"},
+      "representation": {"exists": false},
+      "unconditional_status": 404,
+      "expect": {"outcome": "perform", "status": 404},
+      "ignored": [],
+      "spec": "13.2.1"
+    },
+    {
+      "id": "if-match-current",
+      "method": "PUT",
+      "headers": {"If-Match": "\"v1\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": [],
+      "spec": "13.1.1"
+    },
+    {
+      "id": "if-match-stale",
+      "method": "PUT",
+      "headers": {"If-Match": "\"v2\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.1"
+    },
+    {
+      "id": "if-match-list-member",
+      "method": "PUT",
+      "headers": {"If-Match": "\"x\", \"v1\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": [],
+      "spec": "13.1.1"
+    },
+    {
+      "id": "if-match-weak-request-tag",
+      "method": "PUT",
+      "headers": {"If-Match": "W/\"v1\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.1"
+    },
+    {
+      "id": "if-match-weak-representation-tag",
+      "method": "PUT",
+      "headers": {"If-Match": "\"v1\""},
+      "representation": {"exists": true, "etag": "W/\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.1"
+    },
+    {
+      "id": "if-match-empty-value",
+      "method": "PUT",
+      "headers": {"If-Match": ""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.1"
+    },
+    {
+      "id": "if-match-unquoted-value",
+      "method": "PUT",
+      "headers": {"If-Match": "v1"},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.1"
+    },
+    {
+      "id": "if-match-tag-with-comma",
+      "method": "PUT",
+      "headers": {"If-Match": "\"one,two\""},
+      "representation": {"exists": true, "etag": "\"one,two\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": [],
+      "spec": "13.1.1"
+    },
+    {
+      "id": "if-match-no-representation-tag",
+      "method": "PUT",
+      "headers": {"If-Match": "\"v1\""},
+      "representation": {"exists": true, "etag": null},
+      "unconditional_status": 204,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.1"
+    },
+    {
+      "id": "if-unmodified-since-equal",
+      "method": "PUT",
+      "headers": {"If-Unmodified-Since": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": [],
+      "spec": "13.1.4"
+    },
+    {
+      "id": "if-unmodified-since-later",
+      "method": "PUT",
+      "headers": {"If-Unmodified-Since": "Thu, 22 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": [],
+      "spec": "13.1.4"
+    },
+    {
+      "id": "if-unmodified-since-earlier",
+      "method": "PUT",
+      "headers": {"If-Unmodified-Since": "Tue, 20 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 204,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.4"
+    },
+    {
+      "id": "if-unmodified-since-ignored-by-if-match",
+      "method": "PUT",
+      "headers": {"If-Match": "\"v1\"", "If-Unmodified-Since": "Tue, 20 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": ["If-Unmodified-Since"],
+      "spec": "13.1.4"
+    },
+    {
+      "id": "if-unmodified-since-invalid-value",
+      "method": "PUT",
+      "headers": {"If-Unmodified-Since": "not a date"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": ["If-Unmodified-Since"],
+      "spec": "13.1.4"
+    },
+    {
+      "id": "if-unmodified-since-list-of-dates",
+      "method": "PUT",
+      "headers": {"If-Unmodified-Since": "Wed, 21 Oct 2015 07:28:00 GMT, Wed, 21 Oct 2015 07:29:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": ["If-Unmodified-Since"],
+      "spec": "13.1.4"
+    },
+    {
+      "id": "if-unmodified-since-without-modification-date",
+      "method": "PUT",
+      "headers": {"If-Unmodified-Since": "Tue, 20 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": null},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": ["If-Unmodified-Since"],
+      "spec": "13.1.4"
+    },
+    {
+      "id": "if-unmodified-since-on-get",
+      "method": "GET",
+      "headers": {"If-Unmodified-Since": "Tue, 20 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 200,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.4"
+    },
+    {
+      "id": "if-none-match-get-match",
+      "method": "GET",
+      "headers": {"If-None-Match": "\"v1\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 200,
+      "expect": {"outcome": "not-modified", "status": 304},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-none-match-get-star-exists",
+      "method": "GET",
+      "headers": {"If-None-Match": "*"},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 200,
+      "expect": {"outcome": "not-modified", "status": 304},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-none-match-get-star-missing",
+      "method": "GET",
+      "headers": {"If-None-Match": "*"},
+      "representation": {"exists": false},
+      "unconditional_status": 404,
+      "expect": {"outcome": "perform", "status": 404},
+      "ignored": [],
+      "spec": "13.2.1"
+    },
+    {
+      "id": "if-none-match-put-match",
+      "method": "PUT",
+      "headers": {"If-None-Match": "\"v1\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-none-match-put-star-exists",
+      "method": "PUT",
+      "headers": {"If-None-Match": "*"},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-none-match-put-star-missing",
+      "method": "PUT",
+      "headers": {"If-None-Match": "*"},
+      "representation": {"exists": false},
+      "unconditional_status": 201,
+      "expect": {"outcome": "perform", "status": 201},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-none-match-put-no-match",
+      "method": "PUT",
+      "headers": {"If-None-Match": "\"v2\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-none-match-weak-request-tag",
+      "method": "GET",
+      "headers": {"If-None-Match": "W/\"v1\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 200,
+      "expect": {"outcome": "not-modified", "status": 304},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-none-match-weak-representation-tag",
+      "method": "GET",
+      "headers": {"If-None-Match": "\"v1\""},
+      "representation": {"exists": true, "etag": "W/\"v1\""},
+      "unconditional_status": 200,
+      "expect": {"outcome": "not-modified", "status": 304},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-none-match-tag-with-comma",
+      "method": "GET",
+      "headers": {"If-None-Match": "\"one,two\""},
+      "representation": {"exists": true, "etag": "\"one,two\""},
+      "unconditional_status": 200,
+      "expect": {"outcome": "not-modified", "status": 304},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-none-match-empty-value",
+      "method": "GET",
+      "headers": {"If-None-Match": ""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 200,
+      "expect": {"outcome": "perform", "status": 200},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-none-match-unquoted-value",
+      "method": "GET",
+      "headers": {"If-None-Match": "v1"},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 200,
+      "expect": {"outcome": "perform", "status": 200},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-none-match-head-match",
+      "method": "HEAD",
+      "headers": {"If-None-Match": "\"v1\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 200,
+      "expect": {"outcome": "not-modified", "status": 304},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-none-match-post-match",
+      "method": "POST",
+      "headers": {"If-None-Match": "\"v1\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 200,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.2"
+    },
+    {
+      "id": "if-modified-since-equal",
+      "method": "GET",
+      "headers": {"If-Modified-Since": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 200,
+      "expect": {"outcome": "not-modified", "status": 304},
+      "ignored": [],
+      "spec": "13.1.3"
+    },
+    {
+      "id": "if-modified-since-earlier",
+      "method": "GET",
+      "headers": {"If-Modified-Since": "Tue, 20 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 200,
+      "expect": {"outcome": "perform", "status": 200},
+      "ignored": [],
+      "spec": "13.1.3"
+    },
+    {
+      "id": "if-modified-since-later",
+      "method": "GET",
+      "headers": {"If-Modified-Since": "Thu, 22 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 200,
+      "expect": {"outcome": "not-modified", "status": 304},
+      "ignored": [],
+      "spec": "13.1.3"
+    },
+    {
+      "id": "if-modified-since-ignored-by-if-none-match",
+      "method": "GET",
+      "headers": {"If-None-Match": "\"v2\"", "If-Modified-Since": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 200,
+      "expect": {"outcome": "perform", "status": 200},
+      "ignored": ["If-Modified-Since"],
+      "spec": "13.1.3"
+    },
+    {
+      "id": "if-modified-since-on-post",
+      "method": "POST",
+      "headers": {"If-Modified-Since": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 200,
+      "expect": {"outcome": "perform", "status": 200},
+      "ignored": ["If-Modified-Since"],
+      "spec": "13.1.3"
+    },
+    {
+      "id": "if-modified-since-invalid-value",
+      "method": "GET",
+      "headers": {"If-Modified-Since": "yesterday"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 200,
+      "expect": {"outcome": "perform", "status": 200},
+      "ignored": ["If-Modified-Since"],
+      "spec": "13.1.3"
+    },
+    {
+      "id": "if-modified-since-without-modification-date",
+      "method": "GET",
+      "headers": {"If-Modified-Since": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": null},
+      "unconditional_status": 200,
+      "expect": {"outcome": "perform", "status": 200},
+      "ignored": ["If-Modified-Since"],
+      "spec": "13.1.3"
+    },
+    {
+      "id": "if-modified-since-head",
+      "method": "HEAD",
+      "headers": {"If-Modified-Since": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 200,
+      "expect": {"outcome": "not-modified", "status": 304},
+      "ignored": [],
+      "spec": "13.1.3"
+    },
+    {
+      "id": "order-if-match-then-if-none-match-get",
+      "method": "GET",
+      "headers": {"If-Match": "\"v1\"", "If-None-Match": "\"v1\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 200,
+      "expect": {"outcome": "not-modified", "status": 304},
+      "ignored": [],
+      "spec": "13.2.2"
+    },
+    {
+      "id": "order-if-match-false-wins",
+      "method": "PUT",
+      "headers": {"If-Match": "\"v2\"", "If-None-Match": "\"v2\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.2.2"
+    },
+    {
+      "id": "order-if-unmodified-since-before-if-none-match",
+      "method": "GET",
+      "headers": {"If-Unmodified-Since": "Tue, 20 Oct 2015 07:28:00 GMT", "If-None-Match": "\"v1\""},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 200,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.2.2"
+    },
+    {
+      "id": "order-if-match-skips-if-unmodified-since",
+      "method": "PUT",
+      "headers": {"If-Match": "\"v1\"", "If-Unmodified-Since": "Tue, 20 Oct 2015 07:28:00 GMT"},
+      "representation": {"exists": true, "etag": "\"v1\"", "last_modified": "Wed, 21 Oct 2015 07:28:00 GMT"},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": ["If-Unmodified-Since"],
+      "spec": "13.2.2"
+    },
+    {
+      "id": "options-ignores-preconditions",
+      "method": "OPTIONS",
+      "headers": {"If-Match": "\"v2\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": [],
+      "spec": "13.2.1"
+    },
+    {
+      "id": "trace-ignores-preconditions",
+      "method": "TRACE",
+      "headers": {"If-None-Match": "\"v1\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 200,
+      "expect": {"outcome": "perform", "status": 200},
+      "ignored": [],
+      "spec": "13.2.1"
+    },
+    {
+      "id": "delete-if-match-current",
+      "method": "DELETE",
+      "headers": {"If-Match": "\"v1\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "perform", "status": 204},
+      "ignored": [],
+      "spec": "13.1.1"
+    },
+    {
+      "id": "delete-if-match-stale",
+      "method": "DELETE",
+      "headers": {"If-Match": "\"v2\""},
+      "representation": {"exists": true, "etag": "\"v1\""},
+      "unconditional_status": 204,
+      "expect": {"outcome": "precondition-failed", "status": 412},
+      "ignored": [],
+      "spec": "13.1.1"
+    }
+  ]
+}

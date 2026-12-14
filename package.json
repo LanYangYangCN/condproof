@@ -1,0 +1,23 @@
+{
+  "name": "condproof",
+  "version": "0.1.0",
+  "description": "Audit an HTTP conditional request policy (RFC 9110 section 13): prove whether concurrent writes keep their lost-update guards and whether evaluation agrees with the reference.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20.0.0" },
+  "bin": { "condproof": "bin/condproof.mjs" },
+  "exports": { ".": "./src/index.mjs" },
+  "files": ["src", "bin", "README.md", "ARCHITECTURE.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "sync": "node scripts/check-rules-sync.mjs",
+    "check:readme": "node scripts/check-readme-commands.mjs",
+    "mutate": "node scripts/mutate.mjs",
+    "stress": "node scripts/stress.mjs",
+    "crosscheck": "node scripts/crosscheck.mjs",
+    "demo": "node examples/demo.mjs"
+  },
+  "keywords": ["http", "conditional-request", "etag", "if-match", "if-none-match", "if-range", "lost-update", "rfc9110", "audit"],
+  "author": "LanYangYangCN",
+  "repository": { "type": "git", "url": "git+https://github.com/LanYangYangCN/condproof.git" }
+}

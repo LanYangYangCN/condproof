@@ -1,0 +1,9 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "ius-ignored",
+  "validators": {
+    "etag": "strong",
+    "lastModified": "strong"
+  },
+  "ifUnmodifiedSince": "ignore"
+}

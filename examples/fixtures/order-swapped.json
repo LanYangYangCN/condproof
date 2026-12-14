@@ -1,0 +1,15 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "order-swapped",
+  "validators": {
+    "etag": "strong",
+    "lastModified": "strong"
+  },
+  "order": [
+    "ifNoneMatch",
+    "ifMatch",
+    "ifUnmodifiedSince",
+    "ifModifiedSince",
+    "ifRange"
+  ]
+}

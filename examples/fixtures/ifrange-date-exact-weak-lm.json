@@ -1,0 +1,9 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "ifrange-date-exact-weak-lm",
+  "validators": {
+    "etag": "strong",
+    "lastModified": "weak"
+  },
+  "ifRange": "date-exact"
+}

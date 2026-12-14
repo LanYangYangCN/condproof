@@ -1,0 +1,9 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "inm-strong-compare",
+  "validators": {
+    "etag": "strong",
+    "lastModified": "strong"
+  },
+  "ifNoneMatch": "strong"
+}

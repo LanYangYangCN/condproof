@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "headers": {
+    "Range": "bytes=0-1",
+    "If-Range": "W/\"v1\""
+  },
+  "representation": {
+    "exists": true,
+    "etag": "\"v1\"",
+    "lastModified": "Mon, 14 Dec 2026 10:00:00 GMT"
+  },
+  "unconditionalStatus": 200,
+  "lastModifiedStrong": true
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "opaque-plus-flaw",
+  "validators": {
+    "etag": "strong",
+    "lastModified": "strong"
+  },
+  "ifMatch": "opaque",
+  "ifUnmodifiedSince": "ignore"
+}

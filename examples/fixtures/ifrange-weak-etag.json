@@ -1,0 +1,9 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "ifrange-weak-etag",
+  "validators": {
+    "etag": "strong",
+    "lastModified": "strong"
+  },
+  "ifRange": "weak-etag"
+}

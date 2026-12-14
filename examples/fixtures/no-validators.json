@@ -1,0 +1,8 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "no-validators",
+  "validators": {
+    "etag": "none",
+    "lastModified": "none"
+  }
+}

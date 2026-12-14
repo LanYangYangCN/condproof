@@ -1,0 +1,14 @@
+{
+  "schema": "condproof.policy.v1",
+  "name": "put-ignored",
+  "validators": {
+    "etag": "strong",
+    "lastModified": "strong"
+  },
+  "ignoreMethods": [
+    "CONNECT",
+    "OPTIONS",
+    "TRACE",
+    "PUT"
+  ]
+}
